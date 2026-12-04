@@ -1,6 +1,9 @@
-/* Arcade Kiosk. Days 1-2: you only write JavaScript. Day 3: you pick the colors here too. */
-:root {
-  /* Dark theme (the default). Day 3: pick your own colors. */
+* {
+  box-sizing: border-box;
+}
+
+:root,
+[data-theme="dark"] {
   --bg: #1b1440;
   --card: #2a2160;
   --accent: #ff4fa3;
@@ -9,13 +12,13 @@
   --text: #f4f1ff;
 }
 
-/* Day 3 YOUR CODE: the light theme.
-   JavaScript adds the class "light" to <body>.
-   Make a .light rule here that gives the SAME 6 variables light-mode colors. */
-
-
-* {
-  box-sizing: border-box;
+[data-theme="light"] {
+  --bg: #f5f2ff;
+  --card: #ffffff;
+  --accent: #d92783;
+  --accent-2: #008db8;
+  --highlight: #d49b00;
+  --text: #24184d;
 }
 
 body {
@@ -102,7 +105,6 @@ h2 {
   opacity: 0.7;
 }
 
-/* Classes for later days: JavaScript will add and remove these. */
 .highlight {
   color: var(--highlight);
   font-weight: bold;
@@ -159,4 +161,63 @@ h2 {
   .prize-shelf {
     flex: 1;
   }
+}
+
+  /* DARK MODE — default theme */
+:root {
+  --bg: #1b1440;
+  --card: #2a2160;
+  --accent: #ff4fa3;
+  --accent-2: #3fd0ff;
+  --highlight: #ffd23f;
+  --text: #f4f1ff;
+}
+
+
+/* LIGHT MODE */
+body.light {
+  --bg: #f5f2ff;
+  --card: #ffffff;
+  --accent: #d92783;
+  --accent-2: #008db8;
+  --highlight: #d49b00;
+  --text: #24184d;
+}
+/* Apply the variables */
+body {
+background: var(--bg);
+color: var(--text);
+}
+
+.card,
+#prize-list {
+background: var(--card);
+color: var(--text);
+}
+
+h2 {
+color: var(--accent);
+}
+
+.prize {
+border: 1px solid var(--accent-2);
+}
+
+.highlight {
+color: var(--highlight);
+border-color: var(--highlight);
+}
+
+.theme-badge {
+background: var(--accent);
+color: white;
+padding: 6px 12px;
+border-radius: 8px;
+}
+
+.bonus-banner {
+background: var(--highlight);
+color: var(--bg);
+padding: 12px;
+border-radius: 8px;
 }
