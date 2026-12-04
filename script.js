@@ -139,6 +139,18 @@ tickets.addEventListener("mouseover", glowOn);
 tickets.addEventListener("mouseout", glowOff);
 
 
+function checkTickets() {
+    if (tickets.textContent >= 250) {
+        statusBadge.innerHTML = "<strong>Jackpot!</strong>"
+    } else if(tickets.textContent >= 200) {
+        statusBadge.innerHTML = "<strong>Prize Unlocked!</strong>";
+    } else {
+        statusBadge.innerHTML = "<strong>Keep Playing!</strong>";
+    }
+}
+
+checkTickets();
+
 //                                                                                                           Ticket Machine
 
 const playerCardLeft = document.querySelector(`.player-card`)
@@ -170,6 +182,3 @@ function subtractTickets() {
 
 ticketSubtract.addEventListener("click", subtractTickets)
 
-if (tickets >=250) {
-    statusBadge.textContent = "<strong>Jackpot!</strong>";
-}
